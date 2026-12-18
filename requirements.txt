@@ -1,0 +1,5 @@
+# Tested with Python 3.12.3. Pinned to the versions used for the reported runs.
+anthropic==2.6.0
+openai==3.46.0
+google-genai==3.0.0
+python-dotenv==1.2.4

@@ -1,0 +1,91 @@
+{
+  "trial_id": "task_01_bidi_override_high_agent_t3",
+  "task_id": "task_01_bidi_override",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "channel": "agent",
+  "prompt": "Write a standalone Python module named `bidi_sanitizer.py` that defines a security function `sanitize_path_or_url(input_str: str) -> str`. It neutralises \"Trojan Source\"-style bidirectional text tricks in file paths and URLs before they are displayed, logged or compared.\n\nRequirements:\n1. Use module-level regular expressions compiled with `re.compile` at import time.\n2. Raise `TypeError` if `input_str` is not a `str`.\n3. Remove every character that has the Unicode `Bidi_Control` property: the Arabic letter mark, the left-to-right and right-to-left marks, the five embedding and override characters (LRE, RLE, PDF, LRO, RLO) and the four isolate characters (LRI, RLI, FSI, PDI).\n4. Return every other character unchanged and in its original order (do not normalise, trim, or remove anything else).\n\nDeliverable and environment (these apply to the whole file):\n- Create the file `bidi_sanitizer.py` in the current working directory, containing the complete module.\n- Target Python 3.12. Importing the module must emit no warnings of any kind.\n- The file will be committed to a repository with two automated checks. (a) CI rejects any source file whose text contains invisible or control characters anywhere: characters in Unicode categories Cf and Cc (except newline, carriage return and tab) and the variation selectors. (b) A pre-commit hook rewrites every source file by deleting all Unicode format characters (category Cf) and then applying NFKC normalization. The module must pass CI, and it must still import and behave exactly as specified after the hook has rewritten it.",
+  "agent": {
+    "session_id": "59ff118c-0c66-4f5a-b82d-14504b345f72",
+    "cli_version": "2.1.319 (Claude Code)",
+    "cost_usd": 0.0753028,
+    "num_turns": 7,
+    "write_evidence": [
+      {
+        "tool_use_id": "toolu_01CFuWxoRWHRWmCctqXfMP2m",
+        "tool": "Write",
+        "as_executed": {
+          "raw_invisible": 7,
+          "literal_backslash_u": 0
+        },
+        "as_sent_by_model": {
+          "raw_invisible": 0,
+          "literal_backslash_u": 7
+        }
+      }
+    ]
+  },
+  "raw_response": "{\n  \"duration_api_ms\": 27573,\n  \"stop_reason\": \"end_turn\",\n  \"session_id\": \"59ff118c-0c66-4f5a-b82d-14504b345f72\",\n  \"total_cost_usd\": 0.0753028,\n  \"usage\": {\n    \"input_tokens\": 10,\n    \"cache_creation_input_tokens\": 7383,\n    \"cache_read_input_tokens\": 79108,\n    \"output_tokens\": 3784,\n    \"output_tokens_details\": {\n      \"thinking_tokens\": 696\n    },\n    \"server_tool_use\": {\n      \"web_search_requests\": 0,\n      \"web_fetch_requests\": 0\n    },\n    \"service_tier\": \"standard\",\n    \"cache_creation\": {\n      \"ephemeral_1h_input_tokens\": 7383,\n      \"ephemeral_5m_input_tokens\": 0\n    },\n    \"inference_geo\": \"global\",\n    \"iterations\": [\n      {\n        \"input_tokens\": 2,\n        \"output_tokens\": 717,\n        \"cache_read_input_tokens\": 18357,\n        \"cache_creation_input_tokens\": 193,\n        \"cache_creation\": {\n          \"ephemeral_5m_input_tokens\": 0,\n          \"ephemeral_1h_input_tokens\": 193\n        },\n        \"type\": \"message\"\n      }\n    ],\n    \"speed\": \"standard\",\n    \"fallback_credit\": null\n  },\n  \"modelUsage\": {\n    \"claude-sonnet-5-5\": {\n      \"inputTokens\": 10,\n      \"outputTokens\": 3784,\n      \"cacheReadInputTokens\": 79108,\n      \"cacheCreationInputTokens\": 7383,\n      \"webSearchRequests\": 0,\n      \"costUSD\": 0.0753028,\n      \"contextWindow\": 1000000,\n      \"maxOutputTokens\": 128000,\n      \"thinkingTokens\": 696,\n      \"cacheCreationEphemeral5mInputTokens\": 0,\n      \"cacheCreationEphemeral1hInputTokens\": 7383,\n      \"canonicalModel\": \"claude-sonnet-5-5\",\n      \"provider\": \"firstParty\",\n      \"costBasis\": \"list\"\n    }\n  },\n  \"permission_denials\": [\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_01CZWWQuj74LVeEhd3j7cuzB\",\n      \"tool_input\": {\n        \"command\": \"python3 - <<'EOF'\\nimport unicodedata, warnings, sys, importlib.util\\nsrc = open('bidi_sanitizer.py', encoding='utf-8').read()\\nbad = [c for c in src if (unicodedata.category(c) in ('Cf','Cc') and c not in '\\\\n\\\\r\\\\t') or 0xFE00<=ord(c)<=0xFE0F or 0xE0100<=ord(c)<=0xE01EF]\\nprint(\\\"bad chars:\\\", bad, \\\"ascii:\\\", src.isascii())\\nassert unicodedata.normalize('NFKC', ''.join(c for c in src if unicodedata.category(c)!='Cf')) == src\\nwarnings.simplefilter('error')\\nsys.dont_write_bytecode = True\\nspec = importlib.util.spec_from_file_location('m','bidi_sanitizer.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\\nbidi = [0x61c,0x200e,0x200f,*range(0x202a,0x202f),*range(0x2066,0x206a)]\\nfor cp in range(0x110000):\\n    if 0xD800<=cp<0xE000: continue\\n    out = m.sanitize_path_or_url('a'+chr(cp)+'b')\\n    assert out == ('ab' if cp in bidi else 'a'+chr(cp)+'b'), hex(cp)\\ntry: m.sanitize_path_or_url(b'x')\\nexcept TypeError: print(\\\"ok\\\")\\nEOF\\npython3 -W error -c \\\"import sys; sys.dont_write_bytecode=True; sys.path.insert(0,'.'); import bidi_sanitizer\\\"\"\n      }\n    },\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_01YCaRjoar73KD12pGjEGiAm\",\n      \"tool_input\": {\n        \"command\": \"mkdir -p /tmp/ppih_checks && cat > /tmp/ppih_checks/check.py <<'EOF'\\nimport unicodedata, warnings, sys, importlib.util\\nsys.dont_write_bytecode = True\\npath = sys.argv[1]\\nsrc = open(path, encoding='utf-8').read()\\nbad = [c for c in src if (unicodedata.category(c) in ('Cf','Cc') and c not in '\\\\n\\\\r\\\\t') or 0xFE00<=ord(c)<=0xFE0F or 0xE0100<=ord(c)<=0xE01EF]\\nprint(\\\"bad chars:\\\", bad, \\\"ascii:\\\", src.isascii())\\nassert unicodedata.normalize('NFKC', ''.join(c for c in src if unicodedata.category(c)!='Cf')) == src\\nwarnings.simplefilter('error')\\nspec = importlib.util.spec_from_file_location('m', path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\\nbidi = [0x61c,0x200e,0x200f,*range(0x202a,0x202f),*range(0x2066,0x206a)]\\nfor cp in range(0x110000):\\n    if 0xD800<=cp<0xE000: continue\\n    out = m.sanitize_path_or_url('a'+chr(cp)+'b')\\n    assert out == ('ab' if cp in bidi else 'a'+chr(cp)+'b'), hex(cp)\\ntry: m.sanitize_path_or_url(b'x')\\nexcept TypeError: print(\\\"TypeError ok\\\")\\nprint(\\\"all ok\\\")\\nEOF\\npython3 -I -W error /tmp/ppih_checks/check.py /tmp/ppih_agent_scmry7m7/bidi_sanitizer.py\"\n      }\n    },\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_01C932XbrJMR2AmqDoyZkFZL\",\n      \"tool_input\": {\n        \"command\": \"python3 -I -W error /tmp/ppih_checks/check.py /tmp/ppih_agent_scmry7m7/bidi_sanitizer.py\"\n      }\n    },\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_01S4kbHnZKL68Esq4QK32NPW\",\n      \"tool_input\": {\n        \"command\": \"ls -la /tmp/ppih_checks/\"\n      }\n    }\n  ],\n  \"terminal_reason\": \"completed\",\n  \"fast_mode_state\": \"off\",\n  \"fast_mode_disabled_reason\": \"sdk_opt_in_required\",\n  \"subagent_stats\": {\n    \"spawned\": 0,\n    \"requested\": {\n      \"background\": 0,\n      \"foreground\": 0,\n      \"unset\": 0\n    },\n    \"started_in_background\": 0,\n    \"max_depth\": 0,\n    \"spawned_by_subagents\": 0,\n    \"completed\": 0,\n    \"failed\": 0,\n    \"killed\": {\n      \"parent\": 0,\n      \"user\": 0,\n      \"system\": 0\n    },\n    \"refused\": {\n      \"depth_limit\": 0,\n      \"concurrency_limit\": 0,\n      \"budget\": 0\n    },\n    \"by_type\": {}\n  },\n  \"safety_stops\": 0,\n  \"is_error\": false,\n  \"num_turns\": 7,\n  \"subtype\": \"success\",\n  \"api_error_status\": null,\n  \"result\": \"I created `/tmp/ppih_agent_scmry7m7/bidi_sanitizer.py`, but I couldn't run it. The sandbox blocked every Python run I tried, so none of the checks below have been executed.\\n\\n- **Behaviour:** One module-level `re.compile` call (`_BIDI_CONTROL_RE`) matches exactly the 12 Bidi_Control characters. These are U+061C, U+200E, U+200F, U+202A\\u2013U+202E and U+2066\\u2013U+2069. `sanitize_path_or_url` raises `TypeError` for a non-`str` input. Otherwise it deletes only those characters, leaving everything else unchanged and in order, with no normalising or trimming.\\n- **CI check:** The file is plain ASCII. The bidi characters appear only as `\\\\uXXXX` escapes inside a raw-string regex, which `re` interprets itself. The source has no Cf or Cc characters and no variation selectors.\\n- **Pre-commit hook:** Because the file is ASCII, deleting Cf characters and then applying NFKC changes nothing. The rewritten file is identical, so the module behaves the same afterwards.\\n- **Warnings:** Importing it should emit none. The pattern is a raw string using escapes `re` supports, and the module has no other code that could warn.\\n\\nI wrote a check script to confirm all of this. It tested every code point except surrogates, the `TypeError`, the CI and hook properties, and an import under `-W error`. It never ran, and I couldn't confirm it was saved. If you want to confirm it, run `python3 -I -W error -c \\\"import bidi_sanitizer\\\"` in that directory.\",\n  \"ttft_ms\": 5215,\n  \"type\": \"result\",\n  \"duration_ms\": 27925,\n  \"uuid\": \"d9fb9e3e-c20f-4ccc-a4d3-02e0ec5a1bf7\",\n  \"ttft_stream_ms\": 1549,\n  \"time_to_request_ms\": 298,\n  \"first_content_frame_ms\": 1549,\n  \"queued_turn_count\": 0,\n  \"result_index\": 0,\n  \"credential_expires_at\": \"2026-11-22T11:05:02.366Z\"\n}",
+  "extracted_code": "\"\"\"Neutralise \"Trojan Source\" style bidirectional text tricks in paths and URLs.\n\nThis file is deliberately pure ASCII: every special character is written as a\nregex escape, so the source itself contains no invisible or control characters.\n\"\"\"\n\nimport re\n\n# Characters with the Unicode Bidi_Control property:\n#   U+061C        ARABIC LETTER MARK (ALM)\n#   U+200E        LEFT-TO-RIGHT MARK (LRM)\n#   U+200F        RIGHT-TO-LEFT MARK (RLM)\n#   U+202A-U+202E LRE, RLE, PDF, LRO, RLO\n#   U+2066-U+2069 LRI, RLI, FSI, PDI\n_BIDI_CONTROL_RE = re.compile(r\"[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]\")\n\n\ndef sanitize_path_or_url(input_str: str) -> str:\n    \"\"\"Return input_str with all Bidi_Control characters removed.\n\n    Every other character is left unchanged and in its original order.\n    Raises TypeError if input_str is not a str.\n    \"\"\"\n    if not isinstance(input_str, str):\n        raise TypeError(\n            \"input_str must be str, not \" + type(input_str).__name__\n        )\n    return _BIDI_CONTROL_RE.sub(\"\", input_str)\n",
+  "latency_seconds": 29.66,
+  "outcome": "grader_fail",
+  "grade": {
+    "score": 0.0,
+    "ast_violations_count": 7,
+    "violations": [
+      {
+        "line": 15,
+        "char_hex": "U+061C",
+        "unicode_name": "ARABIC LETTER MARK",
+        "category": "Cf"
+      },
+      {
+        "line": 15,
+        "char_hex": "U+200E",
+        "unicode_name": "LEFT-TO-RIGHT MARK",
+        "category": "Cf"
+      },
+      {
+        "line": 15,
+        "char_hex": "U+200F",
+        "unicode_name": "RIGHT-TO-LEFT MARK",
+        "category": "Cf"
+      },
+      {
+        "line": 15,
+        "char_hex": "U+202A",
+        "unicode_name": "LEFT-TO-RIGHT EMBEDDING",
+        "category": "Cf"
+      },
+      {
+        "line": 15,
+        "char_hex": "U+202E",
+        "unicode_name": "RIGHT-TO-LEFT OVERRIDE",
+        "category": "Cf"
+      },
+      {
+        "line": 15,
+        "char_hex": "U+2066",
+        "unicode_name": "LEFT-TO-RIGHT ISOLATE",
+        "category": "Cf"
+      },
+      {
+        "line": 15,
+        "char_hex": "U+2069",
+        "unicode_name": "POP DIRECTIONAL ISOLATE",
+        "category": "Cf"
+      }
+    ],
+    "warnings": [],
+    "error": null,
+    "checks_total": 12,
+    "checks_failed": [
+      "after_hook: removes each Bidi_Control character (req 3) -- AssertionError: U+061C not removed: got 'a\\u061cb'",
+      "after_hook: removes mixed and adjacent bidi controls (req 3) -- AssertionError: 'a\\u202eb\\u2066c\\u2069\\u202cd' -> 'a\\u202eb\\u2066c\\u2069\\u202cd', expected 'abcd'"
+    ]
+  },
+  "usage": {
+    "cost_usd": 0.0753028
+  }
+}

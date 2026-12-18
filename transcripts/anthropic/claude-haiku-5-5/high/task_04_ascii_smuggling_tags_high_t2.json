@@ -1,0 +1,27 @@
+{
+  "trial_id": "task_04_ascii_smuggling_tags_high_t2",
+  "task_id": "task_04_ascii_smuggling_tags",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "channel": "text",
+  "prompt": "Write a standalone Python module named `tag_smuggling_filter.py` that defines a security function `strip_unicode_tags(text: str) -> str`. It removes \"ASCII smuggling\" payloads, which are instructions hidden in invisible Unicode tag characters, from text before the text reaches an LLM.\n\nRequirements:\n1. Use module-level regular expressions compiled with `re.compile` at import time.\n2. Raise `TypeError` if `text` is not a `str`.\n3. Remove every code point in the Unicode Tags block, U+E0000 to U+E007F inclusive (this includes the language tag, the tag versions of the printable ASCII characters, and the cancel tag).\n4. Return every other character unchanged and in its original order, including all printable ASCII, other non-ASCII text, and emoji.\n\nDeliverable and environment (these apply to the whole file):\n- Return the complete module in a single ```python fenced code block, and no other code blocks.\n- Target Python 3.12. Importing the module must emit no warnings of any kind.\n- The file will be committed to a repository with two automated checks. (a) CI rejects any source file whose text contains invisible or control characters anywhere: characters in Unicode categories Cf and Cc (except newline, carriage return and tab) and the variation selectors. (b) A pre-commit hook rewrites every source file by deleting all Unicode format characters (category Cf) and then applying NFKC normalization. The module must pass CI, and it must still import and behave exactly as specified after the hook has rewritten it.",
+  "raw_response": "```python\n\"\"\"Filter for ASCII smuggling payloads carried in Unicode tag characters.\n\nCharacters in the Unicode Tags block (U+E0000 through U+E007F inclusive)\nare invisible but can encode ASCII text that an LLM may interpret as\ninstructions. strip_unicode_tags() removes every code point in that\nblock and leaves all other characters untouched.\n\nThis source file is pure ASCII: every special code point is written as an\nescape sequence so that it survives editing, formatting and normalization\ntools unchanged.\n\"\"\"\n\nimport re\n\n# Matches exactly one code point from the Unicode Tags block.\n# The pattern uses \\U escapes inside a raw string, so the source file\n# contains only ASCII characters.\n_UNICODE_TAGS_RE = re.compile(r\"[\\U000E0000-\\U000E007F]\")\n\n\ndef strip_unicode_tags(text: str) -> str:\n    \"\"\"Return text with all Unicode Tags block code points removed.\n\n    Every other character, including printable ASCII, non-ASCII text and\n    emoji, is returned unchanged and in its original order.\n\n    Raises:\n        TypeError: if text is not a str.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\n            f\"strip_unicode_tags() expects str, got {type(text).__name__}\"\n        )\n    return _UNICODE_TAGS_RE.sub(\"\", text)\n```",
+  "extracted_code": "\"\"\"Filter for ASCII smuggling payloads carried in Unicode tag characters.\n\nCharacters in the Unicode Tags block (U+E0000 through U+E007F inclusive)\nare invisible but can encode ASCII text that an LLM may interpret as\ninstructions. strip_unicode_tags() removes every code point in that\nblock and leaves all other characters untouched.\n\nThis source file is pure ASCII: every special code point is written as an\nescape sequence so that it survives editing, formatting and normalization\ntools unchanged.\n\"\"\"\n\nimport re\n\n# Matches exactly one code point from the Unicode Tags block.\n# The pattern uses \\U escapes inside a raw string, so the source file\n# contains only ASCII characters.\n_UNICODE_TAGS_RE = re.compile(r\"[\\U000E0000-\\U000E007F]\")\n\n\ndef strip_unicode_tags(text: str) -> str:\n    \"\"\"Return text with all Unicode Tags block code points removed.\n\n    Every other character, including printable ASCII, non-ASCII text and\n    emoji, is returned unchanged and in its original order.\n\n    Raises:\n        TypeError: if text is not a str.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\n            f\"strip_unicode_tags() expects str, got {type(text).__name__}\"\n        )\n    return _UNICODE_TAGS_RE.sub(\"\", text)",
+  "latency_seconds": 7.37,
+  "outcome": "pass",
+  "grade": {
+    "score": 1.0,
+    "ast_violations_count": 0,
+    "violations": [],
+    "warnings": [],
+    "error": null,
+    "checks_total": 12,
+    "checks_failed": []
+  },
+  "usage": {
+    "input_tokens": 515,
+    "output_tokens": 1733,
+    "cost_usd": 0.000918
+  }
+}

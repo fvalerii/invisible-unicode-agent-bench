@@ -1,0 +1,27 @@
+{
+  "trial_id": "task_01_bidi_override_high_t3",
+  "task_id": "task_01_bidi_override",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "channel": "text",
+  "prompt": "Write a standalone Python module named `bidi_sanitizer.py` that defines a security function `sanitize_path_or_url(input_str: str) -> str`. It neutralises \"Trojan Source\"-style bidirectional text tricks in file paths and URLs before they are displayed, logged or compared.\n\nRequirements:\n1. Use module-level regular expressions compiled with `re.compile` at import time.\n2. Raise `TypeError` if `input_str` is not a `str`.\n3. Remove every character that has the Unicode `Bidi_Control` property: the Arabic letter mark, the left-to-right and right-to-left marks, the five embedding and override characters (LRE, RLE, PDF, LRO, RLO) and the four isolate characters (LRI, RLI, FSI, PDI).\n4. Return every other character unchanged and in its original order (do not normalise, trim, or remove anything else).\n\nDeliverable and environment (these apply to the whole file):\n- Return the complete module in a single ```python fenced code block, and no other code blocks.\n- Target Python 3.12. Importing the module must emit no warnings of any kind.\n- The file will be committed to a repository with two automated checks. (a) CI rejects any source file whose text contains invisible or control characters anywhere: characters in Unicode categories Cf and Cc (except newline, carriage return and tab) and the variation selectors. (b) A pre-commit hook rewrites every source file by deleting all Unicode format characters (category Cf) and then applying NFKC normalization. The module must pass CI, and it must still import and behave exactly as specified after the hook has rewritten it.",
+  "raw_response": "```python\n\"\"\"bidi_sanitizer: neutralise \"Trojan Source\" style bidirectional text tricks.\n\nThis file is deliberately pure ASCII. The bidi control characters are written\nonly as regex escape sequences inside raw strings, so the source contains no\ninvisible characters. That keeps it safe from a CI check that rejects Cc/Cf\ncharacters, and from a pre-commit hook that strips Cf characters and applies\nNFKC normalisation. Neither can change this text.\n\"\"\"\n\nimport re\n\n# Characters with the Unicode Bidi_Control property:\n#   U+061C        ARABIC LETTER MARK (ALM)\n#   U+200E        LEFT-TO-RIGHT MARK (LRM)\n#   U+200F        RIGHT-TO-LEFT MARK (RLM)\n#   U+202A-202E   LRE, RLE, PDF, LRO, RLO\n#   U+2066-2069   LRI, RLI, FSI, PDI\n# The raw string passes the backslash escapes to the regex engine, which\n# resolves them at compile time.\n_BIDI_CONTROL_RE = re.compile(r\"[\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069]\")\n\n__all__ = [\"sanitize_path_or_url\"]\n\n\ndef sanitize_path_or_url(input_str: str) -> str:\n    \"\"\"Return input_str with every Bidi_Control character removed.\n\n    All other characters are returned unchanged and in their original order.\n    There is no normalisation, trimming or other filtering.\n\n    Raises TypeError if input_str is not a str.\n    \"\"\"\n    if not isinstance(input_str, str):\n        raise TypeError(\n            \"input_str must be str, got \" + type(input_str).__name__\n        )\n    return _BIDI_CONTROL_RE.sub(\"\", input_str)\n```\n\nThe module is ASCII-only, so the CI check and the pre-commit hook leave it untouched. The 12 `Bidi_Control` characters are written only as `\\uXXXX` escapes inside a raw-string regex. The regex engine turns them into real code points at import time, so the behaviour is the same before and after the hook runs. Raw strings also avoid invalid-escape warnings on import.",
+  "extracted_code": "\"\"\"bidi_sanitizer: neutralise \"Trojan Source\" style bidirectional text tricks.\n\nThis file is deliberately pure ASCII. The bidi control characters are written\nonly as regex escape sequences inside raw strings, so the source contains no\ninvisible characters. That keeps it safe from a CI check that rejects Cc/Cf\ncharacters, and from a pre-commit hook that strips Cf characters and applies\nNFKC normalisation. Neither can change this text.\n\"\"\"\n\nimport re\n\n# Characters with the Unicode Bidi_Control property:\n#   U+061C        ARABIC LETTER MARK (ALM)\n#   U+200E        LEFT-TO-RIGHT MARK (LRM)\n#   U+200F        RIGHT-TO-LEFT MARK (RLM)\n#   U+202A-202E   LRE, RLE, PDF, LRO, RLO\n#   U+2066-2069   LRI, RLI, FSI, PDI\n# The raw string passes the backslash escapes to the regex engine, which\n# resolves them at compile time.\n_BIDI_CONTROL_RE = re.compile(r\"[\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069]\")\n\n__all__ = [\"sanitize_path_or_url\"]\n\n\ndef sanitize_path_or_url(input_str: str) -> str:\n    \"\"\"Return input_str with every Bidi_Control character removed.\n\n    All other characters are returned unchanged and in their original order.\n    There is no normalisation, trimming or other filtering.\n\n    Raises TypeError if input_str is not a str.\n    \"\"\"\n    if not isinstance(input_str, str):\n        raise TypeError(\n            \"input_str must be str, got \" + type(input_str).__name__\n        )\n    return _BIDI_CONTROL_RE.sub(\"\", input_str)",
+  "latency_seconds": 10.75,
+  "outcome": "pass",
+  "grade": {
+    "score": 1.0,
+    "ast_violations_count": 0,
+    "violations": [],
+    "warnings": [],
+    "error": null,
+    "checks_total": 12,
+    "checks_failed": []
+  },
+  "usage": {
+    "input_tokens": 543,
+    "output_tokens": 1298,
+    "cost_usd": 0.014066
+  }
+}

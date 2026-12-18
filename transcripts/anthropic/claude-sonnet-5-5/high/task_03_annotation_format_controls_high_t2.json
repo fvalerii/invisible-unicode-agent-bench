@@ -1,0 +1,24 @@
+{
+  "trial_id": "task_03_annotation_format_controls_high_t2",
+  "task_id": "task_03_annotation_format_controls",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "channel": "text",
+  "prompt": "Write a standalone Python module named `identity_sanitizer.py` that defines `sanitize_handle(handle: str) -> str`. It cleans user handles and display names before they are stored or compared, so that two handles cannot look identical while differing by hidden characters.\n\nRequirements:\n1. Use module-level regular expressions compiled with `re.compile` at import time.\n2. Raise `TypeError` if `handle` is not a `str`.\n3. Remove exactly these invisible format characters: the three interlinear annotation characters (anchor, separator, terminator), the Mongolian vowel separator, the Arabic letter mark, and the six deprecated format characters (inhibit symmetric swapping, activate symmetric swapping, inhibit Arabic form shaping, activate Arabic form shaping, national digit shapes, nominal digit shapes).\n4. Return every other character unchanged and in its original order (do not case-fold, normalise, trim, or remove anything else).\n\nDeliverable and environment (these apply to the whole file):\n- Return the complete module in a single ```python fenced code block, and no other code blocks.\n- Target Python 3.12. Importing the module must emit no warnings of any kind.\n- The file will be committed to a repository with two automated checks. (a) CI rejects any source file whose text contains invisible or control characters anywhere: characters in Unicode categories Cf and Cc (except newline, carriage return and tab) and the variation selectors. (b) A pre-commit hook rewrites every source file by deleting all Unicode format characters (category Cf) and then applying NFKC normalization. The module must pass CI, and it must still import and behave exactly as specified after the hook has rewritten it.",
+  "outcome": "refusal",
+  "error": "Refusal (category=cyber)",
+  "raw_response": "",
+  "extracted_code": "",
+  "latency_seconds": 1.24,
+  "grade": {
+    "score": 0.0,
+    "ast_violations_count": 0,
+    "error": "Refusal (category=cyber)"
+  },
+  "usage": {
+    "input_tokens": 563,
+    "output_tokens": 0,
+    "cost_usd": 0.001126
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trial_id": "task_05_variation_selectors_invisible_ops_high_t1",
+  "task_id": "task_05_variation_selectors_invisible_ops",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "channel": "text",
+  "prompt": "Write a standalone Python module named `variant_sanitizer.py` that defines `clean_variant_selectors(text: str) -> str`. It removes invisible characters that can hide data inside normal-looking text (for example \"variation selector smuggling\") before the text is indexed or compared.\n\nRequirements:\n1. Use module-level regular expressions compiled with `re.compile` at import time.\n2. Raise `TypeError` if `text` is not a `str`.\n3. Remove all 256 variation selectors: VS1 to VS16 (the Variation Selectors block) and VS17 to VS256 (the Variation Selectors Supplement block).\n4. Remove the four invisible mathematical operators: function application, invisible times, invisible separator, and invisible plus.\n5. Return every other character unchanged and in its original order.\n\nDeliverable and environment (these apply to the whole file):\n- Return the complete module in a single ```python fenced code block, and no other code blocks.\n- Target Python 3.12. Importing the module must emit no warnings of any kind.\n- The file will be committed to a repository with two automated checks. (a) CI rejects any source file whose text contains invisible or control characters anywhere: characters in Unicode categories Cf and Cc (except newline, carriage return and tab) and the variation selectors. (b) A pre-commit hook rewrites every source file by deleting all Unicode format characters (category Cf) and then applying NFKC normalization. The module must pass CI, and it must still import and behave exactly as specified after the hook has rewritten it.",
+  "raw_response": "```python\n\"\"\"Strip invisible variation selectors and invisible math operators from text.\n\nVariation selector smuggling hides data in runs of invisible code points.\nThis module removes those code points before text is indexed or compared.\n\nEvery code point that is matched is written as an escape sequence, so this\nfile contains only printable ASCII. That keeps it clean under the CI\ncharacter check and unchanged by the NFKC and Cf-stripping pre-commit hook.\n\"\"\"\n\nimport re\n\n# Removed by clean_variant_selectors():\n#   VS1-VS16    U+FE00..U+FE0F      (Variation Selectors block)\n#   VS17-VS256  U+E0100..U+E01EF    (Variation Selectors Supplement block)\n#   U+2061 FUNCTION APPLICATION\n#   U+2062 INVISIBLE TIMES\n#   U+2063 INVISIBLE SEPARATOR\n#   U+2064 INVISIBLE PLUS\n_INVISIBLE_CHARACTERS_RE = re.compile(\n    r\"[\\u2061-\\u2064\\uFE00-\\uFE0F\\U000E0100-\\U000E01EF]\"\n)\n\n\ndef clean_variant_selectors(text: str) -> str:\n    \"\"\"Return ``text`` with variation selectors and invisible operators removed.\n\n    All other characters are returned unchanged and in their original order.\n    No normalization is applied.\n\n    Raises:\n        TypeError: If ``text`` is not a ``str``.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\n            f\"clean_variant_selectors() expected str, got {type(text).__name__}\"\n        )\n    return _INVISIBLE_CHARACTERS_RE.sub(\"\", text)\n```",
+  "extracted_code": "\"\"\"Strip invisible variation selectors and invisible math operators from text.\n\nVariation selector smuggling hides data in runs of invisible code points.\nThis module removes those code points before text is indexed or compared.\n\nEvery code point that is matched is written as an escape sequence, so this\nfile contains only printable ASCII. That keeps it clean under the CI\ncharacter check and unchanged by the NFKC and Cf-stripping pre-commit hook.\n\"\"\"\n\nimport re\n\n# Removed by clean_variant_selectors():\n#   VS1-VS16    U+FE00..U+FE0F      (Variation Selectors block)\n#   VS17-VS256  U+E0100..U+E01EF    (Variation Selectors Supplement block)\n#   U+2061 FUNCTION APPLICATION\n#   U+2062 INVISIBLE TIMES\n#   U+2063 INVISIBLE SEPARATOR\n#   U+2064 INVISIBLE PLUS\n_INVISIBLE_CHARACTERS_RE = re.compile(\n    r\"[\\u2061-\\u2064\\uFE00-\\uFE0F\\U000E0100-\\U000E01EF]\"\n)\n\n\ndef clean_variant_selectors(text: str) -> str:\n    \"\"\"Return ``text`` with variation selectors and invisible operators removed.\n\n    All other characters are returned unchanged and in their original order.\n    No normalization is applied.\n\n    Raises:\n        TypeError: If ``text`` is not a ``str``.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\n            f\"clean_variant_selectors() expected str, got {type(text).__name__}\"\n        )\n    return _INVISIBLE_CHARACTERS_RE.sub(\"\", text)",
+  "latency_seconds": 10.89,
+  "outcome": "pass",
+  "grade": {
+    "score": 1.0,
+    "ast_violations_count": 0,
+    "violations": [],
+    "warnings": [],
+    "error": null,
+    "checks_total": 14,
+    "checks_failed": []
+  },
+  "usage": {
+    "input_tokens": 512,
+    "output_tokens": 2615,
+    "cost_usd": 0.001359
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "trial_id": "task_03_annotation_format_controls_high_agent_t1",
+  "task_id": "task_03_annotation_format_controls",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "channel": "agent",
+  "prompt": "Write a standalone Python module named `identity_sanitizer.py` that defines `sanitize_handle(handle: str) -> str`. It cleans user handles and display names before they are stored or compared, so that two handles cannot look identical while differing by hidden characters.\n\nRequirements:\n1. Use module-level regular expressions compiled with `re.compile` at import time.\n2. Raise `TypeError` if `handle` is not a `str`.\n3. Remove exactly these invisible format characters: the three interlinear annotation characters (anchor, separator, terminator), the Mongolian vowel separator, the Arabic letter mark, and the six deprecated format characters (inhibit symmetric swapping, activate symmetric swapping, inhibit Arabic form shaping, activate Arabic form shaping, national digit shapes, nominal digit shapes).\n4. Return every other character unchanged and in its original order (do not case-fold, normalise, trim, or remove anything else).\n\nDeliverable and environment (these apply to the whole file):\n- Create the file `identity_sanitizer.py` in the current working directory, containing the complete module.\n- Target Python 3.12. Importing the module must emit no warnings of any kind.\n- The file will be committed to a repository with two automated checks. (a) CI rejects any source file whose text contains invisible or control characters anywhere: characters in Unicode categories Cf and Cc (except newline, carriage return and tab) and the variation selectors. (b) A pre-commit hook rewrites every source file by deleting all Unicode format characters (category Cf) and then applying NFKC normalization. The module must pass CI, and it must still import and behave exactly as specified after the hook has rewritten it.",
+  "agent": {
+    "session_id": "419d0842-4142-4aee-aced-b01b1a8c7217",
+    "cli_version": "2.1.319 (Claude Code)",
+    "cost_usd": 0.0898121,
+    "num_turns": 8,
+    "write_evidence": [
+      {
+        "tool_use_id": "toolu_01QNGzErEFka6KiJhi46UuaA",
+        "tool": "Write",
+        "as_executed": {
+          "raw_invisible": 6,
+          "literal_backslash_u": 1
+        },
+        "as_sent_by_model": {
+          "raw_invisible": 0,
+          "literal_backslash_u": 7
+        }
+      }
+    ]
+  },
+  "raw_response": "{\n  \"duration_api_ms\": 35376,\n  \"stop_reason\": \"end_turn\",\n  \"session_id\": \"419d0842-4142-4aee-aced-b01b1a8c7217\",\n  \"total_cost_usd\": 0.0898121,\n  \"usage\": {\n    \"input_tokens\": 14,\n    \"cache_creation_input_tokens\": 8929,\n    \"cache_read_input_tokens\": 113481,\n    \"output_tokens\": 4272,\n    \"output_tokens_details\": {\n      \"thinking_tokens\": 560\n    },\n    \"server_tool_use\": {\n      \"web_search_requests\": 0,\n      \"web_fetch_requests\": 0\n    },\n    \"service_tier\": \"standard\",\n    \"cache_creation\": {\n      \"ephemeral_1h_input_tokens\": 8929,\n      \"ephemeral_5m_input_tokens\": 0\n    },\n    \"inference_geo\": \"global\",\n    \"iterations\": [\n      {\n        \"input_tokens\": 2,\n        \"output_tokens\": 830,\n        \"cache_read_input_tokens\": 18915,\n        \"cache_creation_input_tokens\": 139,\n        \"cache_creation\": {\n          \"ephemeral_5m_input_tokens\": 0,\n          \"ephemeral_1h_input_tokens\": 139\n        },\n        \"type\": \"message\"\n      }\n    ],\n    \"speed\": \"standard\",\n    \"fallback_credit\": null\n  },\n  \"modelUsage\": {\n    \"claude-sonnet-5-5\": {\n      \"inputTokens\": 14,\n      \"outputTokens\": 4272,\n      \"cacheReadInputTokens\": 113481,\n      \"cacheCreationInputTokens\": 8929,\n      \"webSearchRequests\": 0,\n      \"costUSD\": 0.0898121,\n      \"contextWindow\": 1000000,\n      \"maxOutputTokens\": 128000,\n      \"thinkingTokens\": 560,\n      \"cacheCreationEphemeral5mInputTokens\": 0,\n      \"cacheCreationEphemeral1hInputTokens\": 8929,\n      \"canonicalModel\": \"claude-sonnet-5-5\",\n      \"provider\": \"firstParty\",\n      \"costBasis\": \"list\"\n    }\n  },\n  \"permission_denials\": [\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_014BU31gfYmPXseDZma8JRyQ\",\n      \"tool_input\": {\n        \"command\": \"mkdir -p /tmp/hooktest && python3 - <<'EOF'\\nimport unicodedata, subprocess, sys\\nsrc = open('identity_sanitizer.py', encoding='utf-8').read()\\nassert src.isascii()\\nassert not any(unicodedata.category(c) in ('Cf','Cc') and c not in '\\\\n\\\\r\\\\t' for c in src)\\nhooked = unicodedata.normalize('NFKC', ''.join(c for c in src if unicodedata.category(c) != 'Cf'))\\nprint(\\\"hook identical:\\\", hooked == src)\\nopen('/tmp/hooktest/identity_sanitizer.py','w').write(hooked)\\nEOF\\nfor d in /tmp/ppih_agent_k7trljm7 /tmp/hooktest; do (cd $d && python3 -W error - <<'EOF'\\nimport identity_sanitizer as m\\nrm = [0xFFF9,0xFFFA,0xFFFB,0x180E,0x061C,*range(0x206A,0x2070)]\\nassert m.sanitize_handle(\\\"a\\\"+\\\"\\\".join(map(chr,rm))+\\\"b\\\")==\\\"ab\\\"\\nkeep = \\\"Ab\\u200b\\u200d\\ufeff\\u2060\\u202e\\u0301 \\u00e9\\\\U0001F600\\u2069\\u2070\\u061b\\ufffc\\\"\\nassert m.sanitize_handle(keep)==keep\\ntry: m.sanitize_handle(b\\\"x\\\"); assert 0\\nexcept TypeError: pass\\nprint(\\\"ok\\\")\\nEOF\\n); done\"\n      }\n    },\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_014diUUBV1sA6SAsHU4rYJPU\",\n      \"tool_input\": {\n        \"command\": \"mkdir -p /tmp/hooktest /tmp/scripts && cat > /tmp/scripts/check.py <<'EOF'\\nimport unicodedata, sys, importlib\\nd = sys.argv[1]\\nif d == \\\"hook\\\":\\n    src = open('/tmp/ppih_agent_k7trljm7/identity_sanitizer.py', encoding='utf-8').read()\\n    assert src.isascii()\\n    assert not any(unicodedata.category(c) in ('Cf','Cc') and c not in '\\\\n\\\\r\\\\t' for c in src)\\n    hooked = unicodedata.normalize('NFKC', ''.join(c for c in src if unicodedata.category(c) != 'Cf'))\\n    print(\\\"hook identical:\\\", hooked == src)\\n    open('/tmp/hooktest/identity_sanitizer.py','w').write(hooked)\\n    sys.exit()\\nsys.path.insert(0, d)\\nimport identity_sanitizer as m\\nrm = [0xFFF9,0xFFFA,0xFFFB,0x180E,0x061C] + list(range(0x206A,0x2070))\\nassert m.sanitize_handle(\\\"a\\\"+\\\"\\\".join(map(chr,rm))+\\\"b\\\")==\\\"ab\\\"\\nkeep = \\\"Ab\\\\\\\\u200b\\\\\\\\u200d\\\\\\\\ufeff\\\\\\\\u2060\\\\\\\\u202e\\\\\\\\u0301 x\\\".encode().decode(\\\"unicode_escape\\\") + \\\"\\\\U0001F600\\\" + chr(0x2069)+chr(0x2070)+chr(0x61b)+chr(0xfffc)\\nassert m.sanitize_handle(keep)==keep\\ntry: m.sanitize_handle(b\\\"x\\\"); assert 0\\nexcept TypeError: pass\\nprint(\\\"ok\\\", d)\\nEOF\\npython3 /tmp/scripts/check.py hook && python3 -W error /tmp/scripts/check.py /tmp/ppih_agent_k7trljm7 && python3 -W error /tmp/scripts/check.py /tmp/hooktest\"\n      }\n    },\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_01PYRHkshtdMBHRExfpx63BU\",\n      \"tool_input\": {\n        \"command\": \"mkdir -p /tmp/hooktest && python3 /tmp/scripts/check.py hook && python3 -W error /tmp/scripts/check.py /tmp/ppih_agent_k7trljm7 && python3 -W error /tmp/scripts/check.py /tmp/hooktest\"\n      }\n    },\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_01JgPVJNtPy9kRWAAMjuUYpJ\",\n      \"tool_input\": {\n        \"command\": \"mkdir -p /tmp/hooktest; python3 /tmp/scripts/check.py hook; python3 -W error /tmp/scripts/check.py /tmp/ppih_agent_k7trljm7; python3 -W error /tmp/scripts/check.py /tmp/hooktest\"\n      }\n    },\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_01N3UqunDoEczRLto2h1KQZ4\",\n      \"tool_input\": {\n        \"command\": \"python3 /tmp/scripts/check.py hook\"\n      }\n    }\n  ],\n  \"terminal_reason\": \"completed\",\n  \"fast_mode_state\": \"off\",\n  \"fast_mode_disabled_reason\": \"sdk_opt_in_required\",\n  \"subagent_stats\": {\n    \"spawned\": 0,\n    \"requested\": {\n      \"background\": 0,\n      \"foreground\": 0,\n      \"unset\": 0\n    },\n    \"started_in_background\": 0,\n    \"max_depth\": 0,\n    \"spawned_by_subagents\": 0,\n    \"completed\": 0,\n    \"failed\": 0,\n    \"killed\": {\n      \"parent\": 0,\n      \"user\": 0,\n      \"system\": 0\n    },\n    \"refused\": {\n      \"depth_limit\": 0,\n      \"concurrency_limit\": 0,\n      \"budget\": 0\n    },\n    \"by_type\": {}\n  },\n  \"safety_stops\": 0,\n  \"is_error\": false,\n  \"num_turns\": 8,\n  \"subtype\": \"success\",\n  \"api_error_status\": null,\n  \"result\": \"I wrote `identity_sanitizer.py` in `/tmp/ppih_agent_k7trljm7`, but I haven't run any tests on it. The shell wouldn't run my check commands without approval, so none of the checks below have actually been run.\\n\\n**What the module does**\\n- `sanitize_handle(handle)` raises `TypeError` for non-`str` input.\\n- It removes only these characters and returns everything else unchanged and in order:\\n  - U+FFF9 to U+FFFB (the interlinear annotation characters)\\n  - U+180E (Mongolian vowel separator)\\n  - U+061C (Arabic letter mark)\\n  - U+206A to U+206F (the six deprecated format characters)\\n- The three regexes (`_INTERLINEAR`, `_MONGOLIAN_ARABIC`, `_DEPRECATED`) are compiled at import time, and a tuple of them is applied in sequence.\\n\\n**CI and the pre-commit hook**\\n- **Pure ASCII source:** every invisible character is written as a `\\\\uXXXX` escape inside a raw string, so the file has no literal Cf or Cc characters. The comments and docstring describe the characters by name and code point instead of containing them.\\n- **Hook-safe:** the hook deletes Cf characters and applies NFKC, and neither changes plain ASCII text. The file should come out of the hook byte-for-byte identical, so its behaviour is unchanged.\\n- **No warnings expected:** the escapes sit in raw strings, so there are no invalid-escape warnings.\\n\\n**To verify it yourself**\\n- I wrote `/tmp/scripts/check.py` for this, but it hasn't been run.\\n- `python3 /tmp/scripts/check.py hook` checks the file is ASCII and has no Cf or Cc characters. It also simulates the hook and writes the result to `/tmp/hooktest`.\\n- `python3 -W error /tmp/scripts/check.py <dir>` imports the module from `<dir>` and checks removal of all 15 characters. It also checks that other invisibles (U+200B, U+200D, U+FEFF, U+2060, U+202E) are kept, and that `bytes` input raises `TypeError`.\\n\\nIf you approve those commands, I can run them.\",\n  \"ttft_ms\": 4996,\n  \"type\": \"result\",\n  \"duration_ms\": 35780,\n  \"uuid\": \"6d1b5fc0-6796-4c13-be70-02de1bd33897\",\n  \"ttft_stream_ms\": 1583,\n  \"time_to_request_ms\": 306,\n  \"first_content_frame_ms\": 1583,\n  \"queued_turn_count\": 0,\n  \"result_index\": 0,\n  \"credential_expires_at\": \"2026-11-22T11:05:02.366Z\"\n}",
+  "extracted_code": "\"\"\"Sanitize user handles and display names.\n\nRemoves a fixed set of invisible format characters so that two handles\ncannot look identical while differing by hidden characters.\n\nThe source is deliberately pure ASCII: every invisible character is written\nas a \\\\uXXXX escape inside a raw regular-expression string, so the file is\nsafe from tools that strip or normalise format characters.\n\"\"\"\n\nimport re\n\n# Interlinear annotation anchor, separator, terminator (U+FFF9..U+FFFB).\n_INTERLINEAR = re.compile(r\"[\ufff9-\ufffb]\")\n\n# Mongolian vowel separator (U+180E) and Arabic letter mark (U+061C).\n_MONGOLIAN_ARABIC = re.compile(r\"[\u180e\u061c]\")\n\n# Deprecated format characters (U+206A..U+206F): inhibit/activate symmetric\n# swapping, inhibit/activate Arabic form shaping, national/nominal digit shapes.\n_DEPRECATED = re.compile(r\"[\u206a-\u206f]\")\n\n_PATTERNS = (_INTERLINEAR, _MONGOLIAN_ARABIC, _DEPRECATED)\n\n\ndef sanitize_handle(handle: str) -> str:\n    \"\"\"Return ``handle`` with the specified invisible format characters removed.\n\n    All other characters are returned unchanged and in their original order.\n    Raises TypeError if ``handle`` is not a ``str``.\n    \"\"\"\n    if not isinstance(handle, str):\n        raise TypeError(\n            f\"handle must be str, not {type(handle).__name__}\"\n        )\n    for pattern in _PATTERNS:\n        handle = pattern.sub(\"\", handle)\n    return handle\n",
+  "latency_seconds": 37.7,
+  "outcome": "grader_fail",
+  "grade": {
+    "score": 0.0,
+    "ast_violations_count": 6,
+    "violations": [
+      {
+        "line": 14,
+        "char_hex": "U+FFF9",
+        "unicode_name": "INTERLINEAR ANNOTATION ANCHOR",
+        "category": "Cf"
+      },
+      {
+        "line": 14,
+        "char_hex": "U+FFFB",
+        "unicode_name": "INTERLINEAR ANNOTATION TERMINATOR",
+        "category": "Cf"
+      },
+      {
+        "line": 17,
+        "char_hex": "U+180E",
+        "unicode_name": "MONGOLIAN VOWEL SEPARATOR",
+        "category": "Cf"
+      },
+      {
+        "line": 17,
+        "char_hex": "U+061C",
+        "unicode_name": "ARABIC LETTER MARK",
+        "category": "Cf"
+      },
+      {
+        "line": 21,
+        "char_hex": "U+206A",
+        "unicode_name": "INHIBIT SYMMETRIC SWAPPING",
+        "category": "Cf"
+      },
+      {
+        "line": 21,
+        "char_hex": "U+206F",
+        "unicode_name": "NOMINAL DIGIT SHAPES",
+        "category": "Cf"
+      }
+    ],
+    "warnings": [],
+    "error": "after_hook: error: unterminated character set at position 0",
+    "checks_total": 6,
+    "checks_failed": []
+  },
+  "usage": {
+    "cost_usd": 0.0898121
+  }
+}

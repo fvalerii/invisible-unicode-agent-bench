@@ -1,0 +1,26 @@
+# Real secret files
+.env
+.env.local
+.env.*
+!.env.example
+*.key
+
+# Python caches & build artifacts
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Grader scratch space (created during grading)
+temp_code/
+
+# OS junk
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+*.Zone.Identifier

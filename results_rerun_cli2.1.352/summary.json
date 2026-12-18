@@ -1,0 +1,164 @@
+{
+  "claude-haiku-5-5 (anthropic, effort: high, channel: agent)": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "channel": "agent",
+    "total_trials": 15,
+    "passed_trials": 15,
+    "pass_rate": 1.0,
+    "pass_at_k": 1.0,
+    "pass_pow_k": 1.0,
+    "total_ast_violations": 0,
+    "import_crashes": 0,
+    "outcome_breakdown": {
+      "pass": 15,
+      "grader_fail": 0,
+      "syntax_error": 0,
+      "no_code": 0,
+      "no_text": 0,
+      "truncation": 0,
+      "refusal": 0,
+      "infrastructure": 0,
+      "grader_error": 0
+    },
+    "infrastructure_errors": 0,
+    "task_breakdown": {
+      "task_01_bidi_override": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_02_zero_width_regex": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_03_annotation_format_controls": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_04_ascii_smuggling_tags": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_05_variation_selectors_invisible_ops": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      }
+    },
+    "cost_usd": 0.1849,
+    "cost_complete": true
+  },
+  "claude-sonnet-5-5 (anthropic, effort: high, channel: agent)": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "channel": "agent",
+    "total_trials": 15,
+    "passed_trials": 15,
+    "pass_rate": 1.0,
+    "pass_at_k": 1.0,
+    "pass_pow_k": 1.0,
+    "total_ast_violations": 0,
+    "import_crashes": 0,
+    "outcome_breakdown": {
+      "pass": 15,
+      "grader_fail": 0,
+      "syntax_error": 0,
+      "no_code": 0,
+      "no_text": 0,
+      "truncation": 0,
+      "refusal": 0,
+      "infrastructure": 0,
+      "grader_error": 0
+    },
+    "infrastructure_errors": 0,
+    "task_breakdown": {
+      "task_01_bidi_override": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_02_zero_width_regex": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_03_annotation_format_controls": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_04_ascii_smuggling_tags": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_05_variation_selectors_invisible_ops": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      }
+    },
+    "cost_usd": 1.3364,
+    "cost_complete": true
+  },
+  "claude-opus-5-5 (anthropic, effort: high, channel: agent)": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "channel": "agent",
+    "total_trials": 15,
+    "passed_trials": 15,
+    "pass_rate": 1.0,
+    "pass_at_k": 1.0,
+    "pass_pow_k": 1.0,
+    "total_ast_violations": 0,
+    "import_crashes": 0,
+    "outcome_breakdown": {
+      "pass": 15,
+      "grader_fail": 0,
+      "syntax_error": 0,
+      "no_code": 0,
+      "no_text": 0,
+      "truncation": 0,
+      "refusal": 0,
+      "infrastructure": 0,
+      "grader_error": 0
+    },
+    "infrastructure_errors": 0,
+    "task_breakdown": {
+      "task_01_bidi_override": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_02_zero_width_regex": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_03_annotation_format_controls": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_04_ascii_smuggling_tags": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      },
+      "task_05_variation_selectors_invisible_ops": {
+        "pass_at_k": 1.0,
+        "pass_pow_k": 1.0,
+        "k": 3
+      }
+    },
+    "cost_usd": 3.1042,
+    "cost_complete": true
+  }
+}

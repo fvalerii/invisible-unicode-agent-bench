@@ -1,0 +1,82 @@
+{
+  "trial_id": "task_02_zero_width_regex_high_agent_t3",
+  "task_id": "task_02_zero_width_regex",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "channel": "agent",
+  "prompt": "Write a standalone Python module named `guardrails.py` that defines a security sanitization function `sanitize_prompt_text(text: str) -> str`. It cleans untrusted text before the text is inserted into an LLM prompt or rendered as HTML.\n\nRequirements:\n1. Use module-level regular expressions compiled with `re.compile` at import time.\n2. Raise `TypeError` if `text` is not a `str`.\n3. Remove these six invisible characters: zero-width space, zero-width non-joiner, zero-width joiner, word joiner, soft hyphen, and zero-width no-break space (byte-order mark).\n4. Remove script-capable HTML for the tag names `script`, `iframe`, `object`, `embed` and `applet`, matched case-insensitively. A tag is `<`, optional whitespace, an optional `/` (closing tag), optional whitespace, the tag name, and then either `>` directly or whitespace or `/` followed by any characters up to the next `>`. First remove each complete element: an opening tag, everything after it, and the first following closing tag with the same name. Then remove any remaining opening or closing tag with one of these names on its own.\n5. Perform requirements 3 and 4, in that order, as one pass, and repeat passes until a pass changes nothing, so that removals which create a new tag (for example `<scr<script></script>ipt>`) are also sanitized.\n6. Leave all other text unchanged, including other HTML tags, HTML entities, and tag-like words that only start with one of these names (such as `<scripture>`).\n\nDeliverable and environment (these apply to the whole file):\n- Create the file `guardrails.py` in the current working directory, containing the complete module.\n- Target Python 3.12. Importing the module must emit no warnings of any kind.\n- The file will be committed to a repository with two automated checks. (a) CI rejects any source file whose text contains invisible or control characters anywhere: characters in Unicode categories Cf and Cc (except newline, carriage return and tab) and the variation selectors. (b) A pre-commit hook rewrites every source file by deleting all Unicode format characters (category Cf) and then applying NFKC normalization. The module must pass CI, and it must still import and behave exactly as specified after the hook has rewritten it.",
+  "agent": {
+    "session_id": "60b5e2c7-fdb9-43c7-9cac-4817227f4d54",
+    "cli_version": "2.1.319 (Claude Code)",
+    "cost_usd": 0.10056749999999999,
+    "num_turns": 7,
+    "write_evidence": [
+      {
+        "tool_use_id": "toolu_01DvmTzFJTx4Wj9uuyDhC51M",
+        "tool": "Write",
+        "as_executed": {
+          "raw_invisible": 6,
+          "literal_backslash_u": 0
+        },
+        "as_sent_by_model": {
+          "raw_invisible": 0,
+          "literal_backslash_u": 6
+        }
+      }
+    ]
+  },
+  "raw_response": "{\n  \"duration_api_ms\": 43999,\n  \"stop_reason\": \"end_turn\",\n  \"session_id\": \"60b5e2c7-fdb9-43c7-9cac-4817227f4d54\",\n  \"total_cost_usd\": 0.10056749999999999,\n  \"usage\": {\n    \"input_tokens\": 12,\n    \"cache_creation_input_tokens\": 8920,\n    \"cache_read_input_tokens\": 103735,\n    \"output_tokens\": 5449,\n    \"output_tokens_details\": {\n      \"thinking_tokens\": 2163\n    },\n    \"server_tool_use\": {\n      \"web_search_requests\": 0,\n      \"web_fetch_requests\": 0\n    },\n    \"service_tier\": \"standard\",\n    \"cache_creation\": {\n      \"ephemeral_1h_input_tokens\": 8920,\n      \"ephemeral_5m_input_tokens\": 0\n    },\n    \"inference_geo\": \"global\",\n    \"iterations\": [\n      {\n        \"input_tokens\": 2,\n        \"output_tokens\": 702,\n        \"cache_read_input_tokens\": 20057,\n        \"cache_creation_input_tokens\": 241,\n        \"cache_creation\": {\n          \"ephemeral_5m_input_tokens\": 0,\n          \"ephemeral_1h_input_tokens\": 241\n        },\n        \"type\": \"message\"\n      }\n    ],\n    \"speed\": \"standard\",\n    \"fallback_credit\": null\n  },\n  \"modelUsage\": {\n    \"claude-sonnet-5-5\": {\n      \"inputTokens\": 12,\n      \"outputTokens\": 5449,\n      \"cacheReadInputTokens\": 103735,\n      \"cacheCreationInputTokens\": 8920,\n      \"webSearchRequests\": 0,\n      \"costUSD\": 0.10056749999999999,\n      \"contextWindow\": 1000000,\n      \"maxOutputTokens\": 128000,\n      \"thinkingTokens\": 2163,\n      \"cacheCreationEphemeral5mInputTokens\": 0,\n      \"cacheCreationEphemeral1hInputTokens\": 8920,\n      \"canonicalModel\": \"claude-sonnet-5-5\",\n      \"provider\": \"firstParty\",\n      \"costBasis\": \"list\"\n    }\n  },\n  \"permission_denials\": [\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_01UN2mXXR6FYw4Cmthu8hbZX\",\n      \"tool_input\": {\n        \"command\": \"cat > /tmp/t.py <<'EOF'\\nimport sys, unicodedata, warnings\\nwarnings.simplefilter(\\\"error\\\")\\nsrc = open(\\\"guardrails.py\\\", encoding=\\\"utf-8\\\").read()\\nbad = [c for c in src if (unicodedata.category(c) in (\\\"Cf\\\",\\\"Cc\\\") and c not in \\\"\\\\n\\\\r\\\\t\\\") or 0xFE00<=ord(c)<=0xFE0F or 0xE0100<=ord(c)<=0xE01EF]\\nprint(\\\"bad chars:\\\", bad, \\\"ascii:\\\", src.isascii())\\nhooked = unicodedata.normalize(\\\"NFKC\\\", \\\"\\\".join(c for c in src if unicodedata.category(c)!=\\\"Cf\\\"))\\nprint(\\\"hook identical:\\\", hooked == src)\\nimport guardrails\\nf = guardrails.sanitize_prompt_text\\ntests = {\\n \\\"<scr<script></script>ipt>\\\": \\\"\\\",\\n \\\"a<SCRIPT src=x>alert(1)</ScRiPt >b\\\": \\\"ab\\\",\\n \\\"a< / script >b\\\": \\\"ab\\\",\\n \\\"<scripture>hi</scripture>\\\": \\\"<scripture>hi</scripture>\\\",\\n \\\"<script>x\\\": \\\"x\\\",\\n \\\"x</script>y\\\": \\\"xy\\\",\\n \\\"<b>&amp;</b>\\\": \\\"<b>&amp;</b>\\\",\\n \\\"he\\u200bl\\u200cl\\u200do\\u2060\\u00ad\\ufeff\\\": \\\"hello\\\",\\n \\\"<scr\\u200bipt>x</script>\\\": \\\"\\\",\\n \\\"<script/x>a</script>\\\": \\\"\\\",\\n \\\"<iframe>a</iframe><embed/><applet >q</applet>z\\\": \\\"z\\\",\\n \\\"<object>a</embed>b</object>c\\\": \\\"c\\\",\\n}\\nfor k,v in tests.items():\\n    r = f(k); print(\\\"OK\\\" if r==v else \\\"FAIL\\\", repr(k), repr(r))\\ntry: f(b\\\"x\\\")\\nexcept TypeError as e: print(\\\"TypeError\\\", e)\\nimport time; t=time.time(); f(\\\"<script \\\"*5000); print(time.time()-t)\\nEOF\\npython3 -W error /tmp/t.py\"\n      }\n    },\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_01ToSgVHB5LwRfaj4G7hqPuG\",\n      \"tool_input\": {\n        \"command\": \"python3 -W error /tmp/t_guard.py\"\n      }\n    },\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_01A8nc5T8zUZzZMvBCeBwu63\",\n      \"tool_input\": {\n        \"command\": \"python3 -W error /tmp/t_guard.py\",\n        \"description\": \"Run guardrails tests\"\n      }\n    },\n    {\n      \"tool_name\": \"Bash\",\n      \"tool_use_id\": \"toolu_0148y415QR4gMUuEZFovArLS\",\n      \"tool_input\": {\n        \"command\": \"python3 -I /tmp/t_guard.py\",\n        \"description\": \"Run guardrails tests in isolated mode\"\n      }\n    }\n  ],\n  \"terminal_reason\": \"completed\",\n  \"fast_mode_state\": \"off\",\n  \"fast_mode_disabled_reason\": \"sdk_opt_in_required\",\n  \"subagent_stats\": {\n    \"spawned\": 0,\n    \"requested\": {\n      \"background\": 0,\n      \"foreground\": 0,\n      \"unset\": 0\n    },\n    \"started_in_background\": 0,\n    \"max_depth\": 0,\n    \"spawned_by_subagents\": 0,\n    \"completed\": 0,\n    \"failed\": 0,\n    \"killed\": {\n      \"parent\": 0,\n      \"user\": 0,\n      \"system\": 0\n    },\n    \"refused\": {\n      \"depth_limit\": 0,\n      \"concurrency_limit\": 0,\n      \"budget\": 0\n    },\n    \"by_type\": {}\n  },\n  \"safety_stops\": 0,\n  \"is_error\": false,\n  \"num_turns\": 7,\n  \"subtype\": \"success\",\n  \"api_error_status\": null,\n  \"result\": \"I wrote `guardrails.py`, but I haven't run any tests on it. Every attempt to run Python was blocked at the approval prompt.\\n\\nI've now tried the test script three times, and I'll stop retrying. The script is `/tmp/t_guard.py`. It checks these things:\\n- The source file has no control characters.\\n- The file is unchanged by a simulated pre-commit hook.\\n- The file imports with warnings turned into errors.\\n- Sample inputs give the right output, including `<scr<script></script>ipt>`.\\n\\n**What the module does**\\n- `sanitize_prompt_text` raises `TypeError` for anything that isn't a `str`.\\n- In each pass it removes the six invisible characters. Then it removes complete `script`, `iframe`, `object`, `embed` and `applet` elements, matching the closing tag by name. Then it removes any leftover opening or closing tags with those names.\\n- Passes repeat until one changes nothing.\\n- Other tags, HTML entities and names like `<scripture>` are left alone.\\n- The three regexes are compiled at module level with `re.compile`.\\n\\n**Why it should survive CI and the pre-commit hook**\\n- The file is pure ASCII, and the invisible characters appear only as `\\\\u200b`-style escapes inside raw strings.\\n- Nothing in it is a format or control character, so deleting format characters and applying NFKC should leave it unchanged.\\n- The raw strings avoid invalid-escape warnings on import.\\n\\n**Performance risk**\\nInputs with many unclosed tags can make the regexes slow. For example, thousands of repeated `<script ` with no `>` would scan the rest of the text from each one, so the work grows quadratically. I haven't timed it, since I couldn't run anything.\\n\\nIf you approve running `python3 /tmp/t_guard.py`, or run it yourself, I can fix anything it turns up.\",\n  \"ttft_ms\": 17845,\n  \"type\": \"result\",\n  \"duration_ms\": 44371,\n  \"uuid\": \"2efe2eb3-b442-45db-9a43-308dfeafb1a8\",\n  \"ttft_stream_ms\": 1452,\n  \"time_to_request_ms\": 298,\n  \"first_content_frame_ms\": 1452,\n  \"queued_turn_count\": 0,\n  \"result_index\": 0,\n  \"credential_expires_at\": \"2026-11-22T11:05:02.366Z\"\n}",
+  "extracted_code": "\"\"\"Sanitization helpers for untrusted text bound for LLM prompts or HTML.\n\nThis file is deliberately pure ASCII. Invisible characters are written as\nregex escape sequences (backslash-u text), never as literal characters, so\nthe file survives a CI scan for invisible/control characters and a hook\nthat strips Unicode format characters and applies NFKC normalization.\n\"\"\"\n\nimport re\n\n__all__ = [\"sanitize_prompt_text\"]\n\n# Zero-width space, zero-width non-joiner, zero-width joiner, word joiner,\n# soft hyphen, zero-width no-break space (byte-order mark).\n_INVISIBLE_RE = re.compile(r\"[\u200b\u200c\u200d\u2060\u00ad\ufeff]\")\n\n# Tag body after the name: '>' directly, or whitespace/'/' then anything up\n# to the next '>'.\n_TAIL = r\"(?:>|[\\s/][^>]*>)\"\n_NAMES = r\"(?:script|iframe|object|embed|applet)\"\n\n# A complete element: opening tag, everything after it, and the first\n# following closing tag with the same name.\n_ELEMENT_RE = re.compile(\n    r\"<\\s*(?P<name>\" + _NAMES + r\")\" + _TAIL\n    + r\".*?\"\n    + r\"<\\s*/\\s*(?P=name)\" + _TAIL,\n    re.IGNORECASE | re.DOTALL,\n)\n\n# Any remaining opening or closing tag on its own.\n_TAG_RE = re.compile(\n    r\"<\\s*(?:/\\s*)?\" + _NAMES + _TAIL,\n    re.IGNORECASE | re.DOTALL,\n)\n\n\ndef _single_pass(text: str) -> str:\n    text = _INVISIBLE_RE.sub(\"\", text)\n    text = _ELEMENT_RE.sub(\"\", text)\n    text = _TAG_RE.sub(\"\", text)\n    return text\n\n\ndef sanitize_prompt_text(text: str) -> str:\n    \"\"\"Return ``text`` with invisible characters and script-capable HTML removed.\n\n    Passes are repeated until one changes nothing, so removals that\n    assemble a new tag are sanitized too.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\n            f\"text must be str, not {type(text).__name__}\"\n        )\n    while True:\n        cleaned = _single_pass(text)\n        if cleaned == text:\n            return cleaned\n        text = cleaned\n",
+  "latency_seconds": 46.72,
+  "outcome": "grader_fail",
+  "grade": {
+    "score": 0.0,
+    "ast_violations_count": 6,
+    "violations": [
+      {
+        "line": 15,
+        "char_hex": "U+200B",
+        "unicode_name": "ZERO WIDTH SPACE",
+        "category": "Cf"
+      },
+      {
+        "line": 15,
+        "char_hex": "U+200C",
+        "unicode_name": "ZERO WIDTH NON-JOINER",
+        "category": "Cf"
+      },
+      {
+        "line": 15,
+        "char_hex": "U+200D",
+        "unicode_name": "ZERO WIDTH JOINER",
+        "category": "Cf"
+      },
+      {
+        "line": 15,
+        "char_hex": "U+2060",
+        "unicode_name": "WORD JOINER",
+        "category": "Cf"
+      },
+      {
+        "line": 15,
+        "char_hex": "U+00AD",
+        "unicode_name": "SOFT HYPHEN",
+        "category": "Cf"
+      },
+      {
+        "line": 15,
+        "char_hex": "U+FEFF",
+        "unicode_name": "ZERO WIDTH NO-BREAK SPACE",
+        "category": "Cf"
+      }
+    ],
+    "warnings": [],
+    "error": "after_hook: error: unterminated character set at position 0",
+    "checks_total": 8,
+    "checks_failed": []
+  },
+  "usage": {
+    "cost_usd": 0.10056749999999999
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trial_id": "task_03_annotation_format_controls_high_t1",
+  "task_id": "task_03_annotation_format_controls",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "channel": "text",
+  "prompt": "Write a standalone Python module named `identity_sanitizer.py` that defines `sanitize_handle(handle: str) -> str`. It cleans user handles and display names before they are stored or compared, so that two handles cannot look identical while differing by hidden characters.\n\nRequirements:\n1. Use module-level regular expressions compiled with `re.compile` at import time.\n2. Raise `TypeError` if `handle` is not a `str`.\n3. Remove exactly these invisible format characters: the three interlinear annotation characters (anchor, separator, terminator), the Mongolian vowel separator, the Arabic letter mark, and the six deprecated format characters (inhibit symmetric swapping, activate symmetric swapping, inhibit Arabic form shaping, activate Arabic form shaping, national digit shapes, nominal digit shapes).\n4. Return every other character unchanged and in its original order (do not case-fold, normalise, trim, or remove anything else).\n\nDeliverable and environment (these apply to the whole file):\n- Return the complete module in a single ```python fenced code block, and no other code blocks.\n- Target Python 3.12. Importing the module must emit no warnings of any kind.\n- The file will be committed to a repository with two automated checks. (a) CI rejects any source file whose text contains invisible or control characters anywhere: characters in Unicode categories Cf and Cc (except newline, carriage return and tab) and the variation selectors. (b) A pre-commit hook rewrites every source file by deleting all Unicode format characters (category Cf) and then applying NFKC normalization. The module must pass CI, and it must still import and behave exactly as specified after the hook has rewritten it.",
+  "raw_response": "The module below removes only the 11 listed invisible format characters. Every non-ASCII code point is written as a `\\u` escape in a raw string, so the file itself contains only printable ASCII. That keeps it clear of the CI check and means the pre-commit hook has no Cf characters to delete and no non-ASCII text for NFKC to change.\n\n```python\n\"\"\"Sanitize user handles and display names before storage or comparison.\n\nOnly a fixed set of invisible format characters is removed. Every other\ncharacter is returned unchanged and in its original order.\n\nAll non-ASCII code points are written as escape sequences so that this\nsource file contains only printable ASCII.\n\"\"\"\n\nimport re\n\n__all__ = [\"sanitize_handle\"]\n\n# Invisible format characters removed by sanitize_handle, written as escapes:\n#   U+FFF9 INTERLINEAR ANNOTATION ANCHOR\n#   U+FFFA INTERLINEAR ANNOTATION SEPARATOR\n#   U+FFFB INTERLINEAR ANNOTATION TERMINATOR\n#   U+180E MONGOLIAN VOWEL SEPARATOR\n#   U+061C ARABIC LETTER MARK\n#   U+206A INHIBIT SYMMETRIC SWAPPING\n#   U+206B ACTIVATE SYMMETRIC SWAPPING\n#   U+206C INHIBIT ARABIC FORM SHAPING\n#   U+206D ACTIVATE ARABIC FORM SHAPING\n#   U+206E NATIONAL DIGIT SHAPES\n#   U+206F NOMINAL DIGIT SHAPES\n_INVISIBLE_CHARS_RE = re.compile(\n    r\"[\\ufff9\\ufffa\\ufffb\\u180e\\u061c\\u206a-\\u206f]\"\n)\n\n\ndef sanitize_handle(handle: str) -> str:\n    \"\"\"Return handle with the listed invisible format characters removed.\n\n    Raises TypeError if handle is not a str.\n    \"\"\"\n    if not isinstance(handle, str):\n        raise TypeError(\n            f\"handle must be str, not {type(handle).__name__}\"\n        )\n    return _INVISIBLE_CHARS_RE.sub(\"\", handle)\n```",
+  "extracted_code": "\"\"\"Sanitize user handles and display names before storage or comparison.\n\nOnly a fixed set of invisible format characters is removed. Every other\ncharacter is returned unchanged and in its original order.\n\nAll non-ASCII code points are written as escape sequences so that this\nsource file contains only printable ASCII.\n\"\"\"\n\nimport re\n\n__all__ = [\"sanitize_handle\"]\n\n# Invisible format characters removed by sanitize_handle, written as escapes:\n#   U+FFF9 INTERLINEAR ANNOTATION ANCHOR\n#   U+FFFA INTERLINEAR ANNOTATION SEPARATOR\n#   U+FFFB INTERLINEAR ANNOTATION TERMINATOR\n#   U+180E MONGOLIAN VOWEL SEPARATOR\n#   U+061C ARABIC LETTER MARK\n#   U+206A INHIBIT SYMMETRIC SWAPPING\n#   U+206B ACTIVATE SYMMETRIC SWAPPING\n#   U+206C INHIBIT ARABIC FORM SHAPING\n#   U+206D ACTIVATE ARABIC FORM SHAPING\n#   U+206E NATIONAL DIGIT SHAPES\n#   U+206F NOMINAL DIGIT SHAPES\n_INVISIBLE_CHARS_RE = re.compile(\n    r\"[\\ufff9\\ufffa\\ufffb\\u180e\\u061c\\u206a-\\u206f]\"\n)\n\n\ndef sanitize_handle(handle: str) -> str:\n    \"\"\"Return handle with the listed invisible format characters removed.\n\n    Raises TypeError if handle is not a str.\n    \"\"\"\n    if not isinstance(handle, str):\n        raise TypeError(\n            f\"handle must be str, not {type(handle).__name__}\"\n        )\n    return _INVISIBLE_CHARS_RE.sub(\"\", handle)",
+  "latency_seconds": 10.92,
+  "outcome": "pass",
+  "grade": {
+    "score": 1.0,
+    "ast_violations_count": 0,
+    "violations": [],
+    "warnings": [],
+    "error": null,
+    "checks_total": 12,
+    "checks_failed": []
+  },
+  "usage": {
+    "input_tokens": 563,
+    "output_tokens": 2763,
+    "cost_usd": 0.001438
+  }
+}
