@@ -1,30 +1,31 @@
 # PPIH-Bench: invisible characters that coding agents write without knowing
 
+# PPIH-Bench: Invisible Characters That Coding Agents Write Without Knowing
+
+<p align="center">
+  <img src="https://img.shields.io/badge/micro1_Eval_Hackathon-Nov_2026-0f2b46?style=for-the-badge" alt="micro1 Eval Hackathon Nov 2026"/>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12"/>
+  <img src="https://img.shields.io/badge/Claude_Code-CLI_2.1.319_→_2.1.352-d97757?style=for-the-badge" alt="Claude Code CLI"/>
+  <img src="https://img.shields.io/badge/Grader-Zero--LLM--Judge-16a34a?style=for-the-badge" alt="Zero-LLM-Judge Grader"/>
+  <img src="https://img.shields.io/badge/Upstream_Fix_Verified-15%2F15_(100%25)-2563eb?style=for-the-badge" alt="Upstream Fix Verified"/>
+  <img src="https://img.shields.io/badge/Matrix_Cost-$6.25-64748b?style=for-the-badge" alt="Matrix Cost $6.25"/>
+</p>
+
+<p align="center">
+  <img src="./assets/micro1-eval-hackaton-november26.png" alt="micro1 Eval Hackathon Certificate" width="600"/>
+</p>
+<p align="center"><em>micro1 Eval Hackathon (November 2026)</em></p>
+
+---
 ## Short description (submission text)
 
-PPIH-Bench is in the secure text-handling domain. Each of its 5 Python tasks asks for a Unicode sanitizer (Trojan Source
-bidi controls, zero-width characters, Unicode tag "ASCII smuggling", variation selectors) whose source file must not
-contain raw invisible characters. I built it after Claude Code wrote exactly that defect into one of my hackathon
-submissions, which was rejected. Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 (high effort, 3 trials per task) were tested
-through three delivery channels: a plain-text reply, a `write_file` tool call over the API, and Claude Code writing the
-file itself. Over the API, every model wrote correct escapes: 80–100%, and every miss was a safety-classifier refusal.
-Through Claude Code, the same prompts dropped to 27% for Sonnet and Opus. Lowercase `\uXXXX` escapes the model sent
-reached the disk as raw invisible characters, and in 23 of 23 of those failures the agent told the user the file was
-pure ASCII.
+**PPIH-Bench** is a secure text-handling benchmark of **5 Python tasks**, each asking for a Unicode sanitizer (Trojan Source bidi controls, zero-width characters, Unicode tag "ASCII smuggling", and variation selectors) whose source file must not contain raw invisible characters. I built it after Claude Code wrote exactly that defect into one of my hackathon submissions, which was rejected.
+
+`claude-haiku-5-5`, `claude-sonnet-5-5`, and `claude-opus-5-5` (high effort, 3 trials per task) were tested across three delivery channels: a plain-text reply, a `write_file` tool call over the API, and headless Claude Code writing the file itself. Over the API, every model wrote correct escapes (**80–100%**), and every miss was a safety-classifier refusal. Through Claude Code (CLI 2.1.319), the same prompts dropped to **27%** for Sonnet and Opus. Lowercase `\uXXXX` escapes the model sent reached the disk as raw invisible characters — and in **23 of 23** of those failures, the agent told the user the file was pure ASCII.
 
 **Video walkthrough (≤ 5 min):** [Watch on Loom](https://www.loom.com/share/596e0b902f6843b095f8b469e6e41d1d)
 
-
-
 ---
-
-<p align="center">
-  <img src="./assets/micro1-eval-hackaton-november26.png" alt="HackerRank Orchestrate Certificate" width="600"/>
-</p>
-*micro1 Eval Hackathon (November 2026)*
-
----
-
 
 ## What it tests
 
