@@ -1,5 +1,3 @@
-# PPIH-Bench: invisible characters that coding agents write without knowing
-
 # PPIH-Bench: Invisible Characters That Coding Agents Write Without Knowing
 
 <p align="center">
