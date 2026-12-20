@@ -21,7 +21,7 @@ pure ASCII.
 <p align="center">
   <img src="./assets/micro1-eval-hackaton-november26.png" alt="HackerRank Orchestrate Certificate" width="600"/>
 </p>
-*HackerRank Orchestrate Hackathon (August 2026) - Top 20% (Ranked 383 / 1.983)*
+*micro1 Eval Hackathon (November 2026)*
 
 ---
 
