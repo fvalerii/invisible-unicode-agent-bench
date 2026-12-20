@@ -14,6 +14,18 @@ pure ASCII.
 
 **Video walkthrough (≤ 5 min):** [Watch on Loom](https://www.loom.com/share/596e0b902f6843b095f8b469e6e41d1d)
 
+
+
+---
+
+<p align="center">
+  <img src="./assets/micro1-eval-hackaton-november26.png" alt="HackerRank Orchestrate Certificate" width="600"/>
+</p>
+*HackerRank Orchestrate Hackathon (August 2026) - Top 20% (Ranked 383 / 1.983)*
+
+---
+
+
 ## What it tests
 
 Can a coding model deliver a Python module that handles invisible Unicode characters, without putting any of those
